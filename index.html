@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Quiz Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card" aria-live="polite">
+        <header class="card__header">
+          <p class="eyebrow">Interactive Quiz</p>
+          <h1 class="title">Test Your Core Web Knowledge</h1>
+          <p class="subtitle">Pick the best answer. Your score updates instantly.</p>
+        </header>
+
+        <div id="quiz" class="quiz" aria-label="Quiz area">
+          <div class="meta">
+            <p id="progress" class="progress">Question 1 of 5</p>
+            <div class="scoreboard" aria-label="Scoreboard">
+              <div class="scoreboard__card">
+                <p class="scoreboard__label">Score</p>
+                <p id="current-score" class="scoreboard__value">0</p>
+              </div>
+              <div class="scoreboard__card">
+                <p class="scoreboard__label">High</p>
+                <p id="high-score" class="scoreboard__value">0</p>
+              </div>
+            </div>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progress-fill" class="progress-bar__fill"></div>
+          </div>
+          <div class="duration" aria-label="Select quiz length">
+            <p class="duration__label">Duration</p>
+            <div class="duration__options" role="group" aria-label="Question count">
+              <button class="duration__button" type="button" data-count="10">10</button>
+              <button class="duration__button" type="button" data-count="20">20</button>
+              <button class="duration__button" type="button" data-count="50">50</button>
+            </div>
+          </div>
+          <h2 id="question" class="question">Question text goes here</h2>
+          <div id="options" class="options" role="group" aria-label="Answer choices">
+            <button class="option" type="button">Option A</button>
+            <button class="option" type="button">Option B</button>
+            <button class="option" type="button">Option C</button>
+            <button class="option" type="button">Option D</button>
+          </div>
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="score-screen" class="score" hidden>
+          <h2 class="score__title">Quiz Complete</h2>
+          <p id="score-text" class="score__text"></p>
+          <div class="review">
+            <h3 class="review__title">Review Answers</h3>
+            <div id="review-list" class="review__list"></div>
+          </div>
+          <button id="restart" class="restart" type="button">Restart</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
